@@ -1,26 +1,61 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --sand-50: #f7f4ef;
+  --sand-100: #efe9e1;
+  --sand-200: #e5dbcf;
+  --sand-300: #d6c6b4;
+  --sand-500: #b6957a;
+  --graphite-50: #f5f6f7;
+  --graphite-200: #d6dbe1;
+  --graphite-400: #9aa3ad;
+  --graphite-500: #7f8790;
+  --graphite-700: #3f474f;
+  --graphite-900: #1f2429;
+  --graphite-950: #14171a;
+  --cobalt-400: #6b8dff;
+  --cobalt-500: #2f62ff;
+  --cobalt-600: #1f47e5;
+  --jade-500: #1f9d7a;
+  --coral-500: #f0674a;
+  --surface: #ffffff;
+  --surface-2: #f1eee9;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-sand-50: var(--sand-50);
+  --color-sand-100: var(--sand-100);
+  --color-sand-200: var(--sand-200);
+  --color-sand-300: var(--sand-300);
+  --color-sand-500: var(--sand-500);
+  --color-graphite-50: var(--graphite-50);
+  --color-graphite-200: var(--graphite-200);
+  --color-graphite-400: var(--graphite-400);
+  --color-graphite-500: var(--graphite-500);
+  --color-graphite-700: var(--graphite-700);
+  --color-graphite-900: var(--graphite-900);
+  --color-graphite-950: var(--graphite-950);
+  --color-cobalt-400: var(--cobalt-400);
+  --color-cobalt-500: var(--cobalt-500);
+  --color-cobalt-600: var(--cobalt-600);
+  --color-jade-500: var(--jade-500);
+  --color-coral-500: var(--coral-500);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--sand-50);
+  color: var(--graphite-900);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display), system-ui, sans-serif;
 }

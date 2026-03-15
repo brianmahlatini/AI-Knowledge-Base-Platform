@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Knowledge Base Platform
 
-## Getting Started
+Notion + ChatGPT style knowledge workspace built with Next.js, Prisma, PostgreSQL + pgvector, and the OpenAI API.
 
-First, run the development server:
+## Features
+- Workspace documents with rich text editing (TipTap)
+- AI assistant for document Q&A
+- Semantic search across content
+- Embeddings + vector indexing
+- AI summaries
+- Document sharing links
+- Version history
 
+## Tech Stack
+- Next.js App Router
+- Tailwind CSS v4
+- Prisma ORM
+- PostgreSQL + pgvector
+- OpenAI API
+
+## Local Setup
+
+1. Install dependencies
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Configure environment
+```bash
+cp .env.example .env.local
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Start PostgreSQL + pgvector (Docker)
+```bash
+docker compose up -d db
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Apply migrations + seed
+```bash
+npm run db:migrate
+npm run db:seed
+```
 
-## Learn More
+5. Run the app
+```bash
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open http://localhost:3000
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Full Docker Setup
+```bash
+docker compose up --build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Prisma Notes
+- Schema: `prisma/schema.prisma`
+- Migration SQL includes `pgvector` + `pgcrypto` extensions.
 
-## Deploy on Vercel
+## AI Notes
+- `OPENAI_MODEL` defaults to `gpt-5.4`
+- `OPENAI_EMBEDDING_MODEL` defaults to `text-embedding-3-small`
+- Embeddings are re-generated on every document update.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project Structure
+- `src/app` UI and API routes
+- `src/lib` data + AI helpers
+- `prisma` database schema + migrations
+- `docker-compose.yml` Postgres + app
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+Built as a senior-level production-style demo showing AI in a real app.

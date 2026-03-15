@@ -1,0 +1,81 @@
+// Prisma schema for AI Knowledge Base Platform
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String      @id @default(uuid())
+  email      String      @unique
+  name       String
+  createdAt  DateTime    @default(now())
+  workspaces Workspace[]
+}
+
+model Workspace {
+  id        String     @id @default(uuid())
+  name      String
+  ownerId   String
+  owner     User       @relation(fields: [ownerId], references: [id])
+  createdAt DateTime   @default(now())
+  documents Document[]
+
+  @@index([ownerId])
+}
+
+model Document {
+  id          String            @id @default(uuid())
+  workspaceId String
+  workspace   Workspace         @relation(fields: [workspaceId], references: [id])
+  title       String
+  contentJson Json
+  contentText String
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  versions    DocumentVersion[]
+  shares      DocumentShare[]
+  embeddings  Embedding[]
+
+  @@index([workspaceId, updatedAt])
+}
+
+model DocumentVersion {
+  id          String   @id @default(uuid())
+  documentId  String
+  document    Document @relation(fields: [documentId], references: [id])
+  version     Int
+  title       String
+  contentJson Json
+  contentText String
+  createdAt   DateTime @default(now())
+
+  @@index([documentId, createdAt])
+}
+
+model DocumentShare {
+  id         String   @id @default(uuid())
+  documentId String
+  document   Document @relation(fields: [documentId], references: [id])
+  token      String   @unique
+  createdAt  DateTime @default(now())
+  revokedAt  DateTime?
+
+  @@index([documentId])
+}
+
+model Embedding {
+  id          String   @id @default(uuid())
+  documentId  String
+  document    Document @relation(fields: [documentId], references: [id])
+  chunkIndex  Int
+  content     String
+  embedding   Unsupported("vector")
+  createdAt   DateTime @default(now())
+
+  @@index([documentId])
+}
