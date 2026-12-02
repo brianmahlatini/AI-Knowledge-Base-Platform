@@ -1,3 +1,5 @@
+> **📌 Portfolio version:** this project is a portfolio version of the kind of system I build for companies. Client data is confidential and can't be shared publicly, so it is built on non-confidential data that mirrors a real business scenario — the data used is described in this README.
+
 ﻿# AI Knowledge Base Platform
 
 A senior‑level, production‑style demo of a Notion + ChatGPT workspace. This project showcases how to integrate AI into a real app with rich‑text editing, semantic search, summaries, and document‑aware Q&A.
